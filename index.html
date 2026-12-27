@@ -57,7 +57,7 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 <div class="field">
 <label for="size">Tamanho</label>
 <select id="size">
-<option value="3">3 cm</option><option value="4">4 cm</option><option value="5">5 cm</option><option value="6">6 cm</option><option value="7">7 cm</option><option value="8">8 cm</option><option value="9">9 cm</option><option value="10">10 cm</option><option value="11">11 cm</option><option value="12">12 cm</option><option value="13">13 cm</option><option value="14">14 cm</option><option value="15">15 cm</option><option value="16">16 cm</option><option value="17">17 cm</option><option value="18">18 cm</option><option value="19">19 cm</option><option value="20">20 cm</option>
+<option value="3">3 cm</option><option value="4">4 cm</option><option value="5">5 cm</option><option value="6">6 cm</option><option value="7">7 cm</option><option value="8">8 cm</option><option value="9">9 cm</option><option value="10">10 cm</option><option value="11">11 cm</option><option value="12">12 cm</option><option value="13">13 cm</option><option value="14">14 cm</option><option value="15">15 cm</option><option value="16">16 cm</option><option value="17">17 cm</option><option value="18">18 cm</option><option value="19">19 cm</option><option value="20">20 cm</option><option value="21">21 cm</option><option value="22">22 cm</option><option value="23">23 cm</option><option value="24">24 cm</option><option value="25">25 cm</option><option value="26">26 cm</option><option value="27">27 cm</option><option value="28">28 cm</option><option value="29">29 cm</option><option value="30">30 cm</option><option value="31">31 cm</option><option value="32">32 cm</option><option value="33">33 cm</option><option value="34">34 cm</option><option value="35">35 cm</option><option value="36">36 cm</option><option value="37">37 cm</option><option value="38">38 cm</option><option value="39">39 cm</option><option value="40">40 cm</option><option value="41">41 cm</option><option value="42">42 cm</option><option value="43">43 cm</option><option value="44">44 cm</option><option value="45">45 cm</option><option value="46">46 cm</option><option value="47">47 cm</option><option value="48">48 cm</option><option value="49">49 cm</option><option value="50">50 cm</option><option value="51">51 cm</option><option value="52">52 cm</option><option value="53">53 cm</option><option value="54">54 cm</option><option value="55">55 cm</option><option value="56">56 cm</option><option value="57">57 cm</option><option value="58">58 cm</option><option value="59">59 cm</option><option value="60">60 cm</option>
 </select>
 </div>
 </div>
@@ -89,7 +89,15 @@ const levels = [
 function showResult(){
   const cm = Number(size.value);
   const level = levels[Number(difficulty.value)];
-  const base = prices[category.value][cm - 3];
+  const table = prices[category.value];
+  let base;
+  if (cm <= 20) {
+    base = table[cm - 3];
+  } else {
+    // Continua a progressão proporcional usando a variação média de 15 a 20 cm.
+    const increasePerCm = (table[17] - table[12]) / 5;
+    base = Math.round((table[17] + increasePerCm * (cm - 20)) / 10) * 10;
+  }
   const amount = Math.round((base * (1 + level.pct/100))/10)*10;
   priceEl.textContent = amount.toLocaleString('pt-BR', {style:'currency',currency:'BRL',maximumFractionDigits:0});
   details.textContent = category.value + ' • ' + level.name + ' (+' + level.pct + '%) • ' + cm + ' cm';
