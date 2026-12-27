@@ -25,7 +25,7 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 .caption{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .price{font-size:clamp(42px,10vw,60px);font-weight:800;color:var(--accent);margin:9px 0}
 .details{color:var(--muted);font-size:15px;line-height:1.5}
-.note{color:var(--muted);font-size:12px;line-height:1.5;text-align:center;margin:16px 6px 0}
+.time-indicator{margin-top:10px;padding:13px 12px;border:1px solid #51483b;border-radius:10px;background:#211f1b;color:var(--muted);font-size:14px;line-height:1.6}.time-indicator strong{color:var(--accent);font-size:16px}.note{color:var(--muted);font-size:12px;line-height:1.5;text-align:center;margin:16px 6px 0}
 @media(max-width:520px){body{padding:20px 13px}.panel{padding:17px}.grid{grid-template-columns:1fr;gap:15px}.field:last-child{grid-column:auto}}
 </style>
 </head>
@@ -41,7 +41,7 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 <div class="field">
 <label for="category">Categoria</label>
 <select id="category">
-<option>Fine Line</option><option>Blackwork</option><option>Preto e Cinza</option><option>Realismo</option><option>Maori</option><option>Colorido</option>
+<option>Fine Line</option><option>Blackwork</option><option>Preto e Cinza</option><option>Realismo</option><option>Maori</option><option>Colorido</option><option>Reforma</option><option>Cobertura</option>
 </select>
 </div>
 <div class="field">
@@ -59,6 +59,7 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 <select id="size">
 <option value="3">3 cm</option><option value="4">4 cm</option><option value="5">5 cm</option><option value="6">6 cm</option><option value="7">7 cm</option><option value="8">8 cm</option><option value="9">9 cm</option><option value="10">10 cm</option><option value="11">11 cm</option><option value="12">12 cm</option><option value="13">13 cm</option><option value="14">14 cm</option><option value="15">15 cm</option><option value="16">16 cm</option><option value="17">17 cm</option><option value="18">18 cm</option><option value="19">19 cm</option><option value="20">20 cm</option><option value="21">21 cm</option><option value="22">22 cm</option><option value="23">23 cm</option><option value="24">24 cm</option><option value="25">25 cm</option><option value="26">26 cm</option><option value="27">27 cm</option><option value="28">28 cm</option><option value="29">29 cm</option><option value="30">30 cm</option><option value="31">31 cm</option><option value="32">32 cm</option><option value="33">33 cm</option><option value="34">34 cm</option><option value="35">35 cm</option><option value="36">36 cm</option><option value="37">37 cm</option><option value="38">38 cm</option><option value="39">39 cm</option><option value="40">40 cm</option><option value="41">41 cm</option><option value="42">42 cm</option><option value="43">43 cm</option><option value="44">44 cm</option><option value="45">45 cm</option><option value="46">46 cm</option><option value="47">47 cm</option><option value="48">48 cm</option><option value="49">49 cm</option><option value="50">50 cm</option><option value="51">51 cm</option><option value="52">52 cm</option><option value="53">53 cm</option><option value="54">54 cm</option><option value="55">55 cm</option><option value="56">56 cm</option><option value="57">57 cm</option><option value="58">58 cm</option><option value="59">59 cm</option><option value="60">60 cm</option>
 </select>
+<div class="time-indicator" id="timeEstimate" aria-live="polite"><div>Tempo estimado: <strong>1 hora</strong></div><div>Quantidade de sessões: <strong>1 sessão</strong></div></div>
 </div>
 </div>
 </section>
@@ -68,17 +69,18 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 <div class="price" id="price"></div>
 <div class="details" id="details"></div>
 </section>
-<p class="note">O cálculo utiliza a tabela de preços NINE FLAMES. Não considera tempo, duração ou cobrança por hora.</p>
+<p class="note">Cada sessão corresponde a 6 horas. Acima de 6 horas, é considerada uma nova sessão.</p>
 </main>
 <script>
 (function(){
-const prices = {"Fine Line": [100, 110, 120, 130, 140, 150, 160, 170, 190, 210, 230, 250, 270, 300, 330, 360, 390, 420], "Blackwork": [120, 130, 140, 160, 170, 180, 190, 200, 230, 250, 280, 300, 320, 360, 400, 430, 470, 500], "Preto e Cinza": [140, 160, 170, 190, 200, 220, 230, 240, 270, 300, 330, 360, 390, 430, 480, 520, 560, 600], "Realismo": [170, 190, 210, 220, 240, 260, 280, 290, 330, 360, 400, 430, 470, 520, 570, 620, 670, 730], "Maori": [210, 230, 250, 270, 290, 310, 330, 350, 390, 440, 480, 520, 560, 620, 680, 750, 810, 870], "Colorido": [250, 270, 300, 320, 350, 370, 400, 420, 470, 520, 570, 620, 670, 750, 820, 900, 970, 1050]};
+const prices = {"Fine Line": [100, 110, 120, 130, 140, 150, 160, 170, 190, 210, 230, 250, 270, 300, 330, 360, 390, 420], "Blackwork": [120, 130, 140, 160, 170, 180, 190, 200, 230, 250, 280, 300, 320, 360, 400, 430, 470, 500], "Preto e Cinza": [140, 160, 170, 190, 200, 220, 230, 240, 270, 300, 330, 360, 390, 430, 480, 520, 560, 600], "Realismo": [170, 190, 210, 220, 240, 260, 280, 290, 330, 360, 400, 430, 470, 520, 570, 620, 670, 730], "Maori": [210, 230, 250, 270, 290, 310, 330, 350, 390, 440, 480, 520, 560, 620, 680, 750, 810, 870], "Colorido": [250, 270, 300, 320, 350, 370, 400, 420, 470, 520, 570, 620, 670, 750, 820, 900, 970, 1050], "Reforma": [170, 190, 210, 220, 240, 260, 280, 290, 330, 360, 400, 430, 470, 520, 570, 620, 670, 730], "Cobertura": [360, 380, 420, 460, 500, 540, 580, 600, 680, 740, 820, 880, 960, 1080, 1180, 1300, 1400, 1520]};
 const category = document.getElementById('category');
 const difficulty = document.getElementById('difficulty');
 const size = document.getElementById('size');
 const result = document.getElementById('result');
 const priceEl = document.getElementById('price');
 const details = document.getElementById('details');
+const timeEstimate = document.getElementById('timeEstimate');
 const levels = [
   {name:'Simples', pct:0},
   {name:'Moderado', pct:20},
@@ -86,6 +88,46 @@ const levels = [
   {name:'Complexo', pct:60},
   {name:'Muito complexo', pct:80}
 ];
+function estimatedMinutes(cm){
+  if (cm <= 7) return 60;
+  if (cm <= 10) return 120;
+  if (cm <= 15) return 240;
+  if (cm <= 20) return 360;
+  // Acima de 20 cm, escala proporcionalmente: 20 cm = 6 horas; 60 cm = 18 horas.
+  return Math.round((cm / 20) * 360);
+}
+function formatDuration(totalMinutes){
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours && minutes) return hours + (hours === 1 ? ' hora e ' : ' horas e ') + minutes + ' minutos';
+  if (hours) return hours + (hours === 1 ? ' hora' : ' horas');
+  return minutes + ' minutos';
+}
+function sessionCount(totalMinutes){
+  // Cada sessão comporta até 6 horas. Acima disso, inicia uma nova sessão.
+  return Math.max(1, Math.ceil(totalMinutes / 360));
+}
+function categoryTimeFactor(name){
+  // O tempo-base é igual para todas as categorias; somente o tamanho e a dificuldade alteram a estimativa.
+  return 1;
+}
+function timeAdjustment(){
+  const levelIndex = Number(difficulty.value);
+  const name = category.value;
+  // Para todos os estilos, a dificuldade acrescenta de 0% a no máximo 40% ao tempo.
+  return levelIndex * 10;
+}
+function updateTimeEstimate(){
+  const cm = Number(size.value);
+  const level = levels[Number(difficulty.value)];
+  const baseMinutes = estimatedMinutes(cm);
+  const categoryFactor = categoryTimeFactor(category.value);
+  const categoryMinutes = baseMinutes * categoryFactor;
+  const timePct = timeAdjustment();
+  const adjustedMinutes = Math.round(categoryMinutes * (1 + timePct / 100));
+  const sessions = sessionCount(adjustedMinutes);
+  timeEstimate.innerHTML = '<div>Tempo estimado: <strong>' + formatDuration(adjustedMinutes) + '</strong></div><div>Quantidade de sessões: <strong>' + sessions + (sessions === 1 ? ' sessão' : ' sessões') + '</strong></div>';
+}
 function showResult(){
   const cm = Number(size.value);
   const level = levels[Number(difficulty.value)];
@@ -100,9 +142,19 @@ function showResult(){
   }
   const amount = Math.round((base * (1 + level.pct/100))/10)*10;
   priceEl.textContent = amount.toLocaleString('pt-BR', {style:'currency',currency:'BRL',maximumFractionDigits:0});
-  details.textContent = category.value + ' • ' + level.name + ' (+' + level.pct + '%) • ' + cm + ' cm';
+  const baseMinutes = estimatedMinutes(cm);
+  const categoryFactor = categoryTimeFactor(category.value);
+  const categoryMinutes = baseMinutes * categoryFactor;
+  const timePct = timeAdjustment();
+  const adjustedMinutes = Math.round(categoryMinutes * (1 + timePct / 100));
+  const sessions = sessionCount(adjustedMinutes);
+  details.textContent = 'Tempo estimado: ' + formatDuration(adjustedMinutes) + ' • ' + sessions + (sessions === 1 ? ' sessão' : ' sessões');
   result.classList.add('show');
 }
+category.addEventListener('change', updateTimeEstimate);
+size.addEventListener('change', updateTimeEstimate);
+difficulty.addEventListener('change', updateTimeEstimate);
+updateTimeEstimate();
 document.getElementById('showResult').addEventListener('click', showResult);
 document.getElementById('showResult').addEventListener('touchend', function(e){ e.preventDefault(); showResult(); }, {passive:false});
 })();
