@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -27,6 +28,17 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 .details{color:var(--muted);font-size:15px;line-height:1.5}
 .time-indicator{margin-top:10px;padding:13px 12px;border:1px solid #51483b;border-radius:10px;background:#211f1b;color:var(--muted);font-size:14px;line-height:1.6}.time-indicator strong{color:var(--accent);font-size:16px}.note{color:var(--muted);font-size:12px;line-height:1.5;text-align:center;margin:16px 6px 0}
 @media(max-width:520px){body{padding:20px 13px}.panel{padding:17px}.grid{grid-template-columns:1fr;gap:15px}.field:last-child{grid-column:auto}}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.tab{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:13px 10px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#17120b;border-color:var(--accent)}
+.calc-pane{display:none}.calc-pane.active{display:block}
+.field input,.field select{width:100%;min-height:48px;border:1px solid #51483b;border-radius:10px;background:var(--panel2);color:var(--text);padding:10px 12px;font-size:16px}
+.field input[type=number]{appearance:textfield}
+.input-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate-row{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:end}
+.small-hint{font-size:11px;color:var(--muted);margin-top:5px}
+@media(max-width:520px){.tabs{gap:6px}.tab{font-size:12px;padding:12px 5px}.rate-row{grid-template-columns:1fr 105px}}
 </style>
 </head>
 <body>
@@ -36,6 +48,11 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 <div class="brand">ESTÚDIO</div>
 <div class="sub">Calculadora de preços</div>
 </header>
+<div class="tabs" role="tablist" aria-label="Tipo de cálculo">
+<button class="tab active" id="tabSmall" type="button" role="tab" aria-selected="true">3 A 15 CM</button>
+<button class="tab" id="tabLarge" type="button" role="tab" aria-selected="false">16 A 60 CM</button>
+</div>
+<section class="calc-pane active" id="smallPane">
 <section class="panel">
 <div class="grid">
 <div class="field">
@@ -56,9 +73,7 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 </div>
 <div class="field">
 <label for="size">Tamanho</label>
-<select id="size">
-<option value="3">3 cm</option><option value="4">4 cm</option><option value="5">5 cm</option><option value="6">6 cm</option><option value="7">7 cm</option><option value="8">8 cm</option><option value="9">9 cm</option><option value="10">10 cm</option><option value="11">11 cm</option><option value="12">12 cm</option><option value="13">13 cm</option><option value="14">14 cm</option><option value="15">15 cm</option><option value="16">16 cm</option><option value="17">17 cm</option><option value="18">18 cm</option><option value="19">19 cm</option><option value="20">20 cm</option><option value="21">21 cm</option><option value="22">22 cm</option><option value="23">23 cm</option><option value="24">24 cm</option><option value="25">25 cm</option><option value="26">26 cm</option><option value="27">27 cm</option><option value="28">28 cm</option><option value="29">29 cm</option><option value="30">30 cm</option><option value="31">31 cm</option><option value="32">32 cm</option><option value="33">33 cm</option><option value="34">34 cm</option><option value="35">35 cm</option><option value="36">36 cm</option><option value="37">37 cm</option><option value="38">38 cm</option><option value="39">39 cm</option><option value="40">40 cm</option><option value="41">41 cm</option><option value="42">42 cm</option><option value="43">43 cm</option><option value="44">44 cm</option><option value="45">45 cm</option><option value="46">46 cm</option><option value="47">47 cm</option><option value="48">48 cm</option><option value="49">49 cm</option><option value="50">50 cm</option><option value="51">51 cm</option><option value="52">52 cm</option><option value="53">53 cm</option><option value="54">54 cm</option><option value="55">55 cm</option><option value="56">56 cm</option><option value="57">57 cm</option><option value="58">58 cm</option><option value="59">59 cm</option><option value="60">60 cm</option>
-</select>
+<select id="size"><option value="3" selected>3 cm</option><option value="4">4 cm</option><option value="5">5 cm</option><option value="6">6 cm</option><option value="7">7 cm</option><option value="8">8 cm</option><option value="9">9 cm</option><option value="10">10 cm</option><option value="11">11 cm</option><option value="12">12 cm</option><option value="13">13 cm</option><option value="14">14 cm</option><option value="15">15 cm</option></select>
 <div class="time-indicator" id="timeEstimate" aria-live="polite"><div>Tempo estimado: <strong>1 hora</strong></div><div>Quantidade de sessões: <strong>1 sessão</strong></div></div>
 </div>
 </div>
@@ -70,6 +85,59 @@ select{width:100%;min-height:52px;border:1px solid #51483b;border-radius:10px;ba
 <div class="details" id="details"></div>
 </section>
 <p class="note">Cada sessão corresponde a 6 horas. Acima de 6 horas, é considerada uma nova sessão.</p>
+</section>
+<section class="calc-pane" id="largePane">
+  <section class="panel">
+    <div class="grid">
+      <div class="field">
+        <label for="largeCategory">Categoria</label>
+        <select id="largeCategory">
+          <option>Fine Line</option><option>Blackwork</option><option>Preto e Cinza</option><option>Realismo</option><option>Maori</option><option>Colorido</option><option>Reforma</option><option>Cobertura</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="largeDifficulty">Grau de dificuldade</label>
+        <select id="largeDifficulty">
+          <option value="100">Simples</option><option value="125">Moderado</option><option value="150">Elaborado</option><option value="175">Complexo</option><option value="200">Muito complexo</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="largeSize">Tamanho</label>
+        <select id="largeSize"><option value="16" selected>16 cm</option><option value="17">17 cm</option><option value="18">18 cm</option><option value="19">19 cm</option><option value="20">20 cm</option><option value="21">21 cm</option><option value="22">22 cm</option><option value="23">23 cm</option><option value="24">24 cm</option><option value="25">25 cm</option><option value="26">26 cm</option><option value="27">27 cm</option><option value="28">28 cm</option><option value="29">29 cm</option><option value="30">30 cm</option><option value="31">31 cm</option><option value="32">32 cm</option><option value="33">33 cm</option><option value="34">34 cm</option><option value="35">35 cm</option><option value="36">36 cm</option><option value="37">37 cm</option><option value="38">38 cm</option><option value="39">39 cm</option><option value="40">40 cm</option><option value="41">41 cm</option><option value="42">42 cm</option><option value="43">43 cm</option><option value="44">44 cm</option><option value="45">45 cm</option><option value="46">46 cm</option><option value="47">47 cm</option><option value="48">48 cm</option><option value="49">49 cm</option><option value="50">50 cm</option><option value="51">51 cm</option><option value="52">52 cm</option><option value="53">53 cm</option><option value="54">54 cm</option><option value="55">55 cm</option><option value="56">56 cm</option><option value="57">57 cm</option><option value="58">58 cm</option><option value="59">59 cm</option><option value="60">60 cm</option></select>
+      </div>
+      <div class="field">
+        <label for="hourlyRate">Valor por hora (R$)</label>
+        <input id="hourlyRate" type="text" value="R$ 100,00" readonly aria-readonly="true" tabindex="-1">
+        <div class="small-hint">Preenchido conforme a dificuldade; você pode ajustar entre R$ 100 e R$ 200.</div>
+      </div>
+      <div class="field">
+        <label>Tempo de elaboração da arte</label>
+        <select id="artTime" aria-label="Tempo de elaboração da arte">
+          <option value="0">Sem criação — arte pronta</option>
+          <option value="30">30 minutos</option>
+          <option value="60">1 hora</option>
+          <option value="90">1 hora e 30 minutos</option>
+          <option value="120">2 horas</option>
+        </select>
+        <div class="small-hint">Use zero se a arte já vier pronta para imprimir.</div>
+      </div>
+      <div class="field">
+        <label>Tempo de execução</label>
+        <div class="input-wrap">
+          <input id="execHours" type="number" min="0" max="100" step="1" value="6" placeholder="Horas" aria-label="Horas de execução">
+          <input id="execMinutes" type="number" min="0" max="59" step="1" value="0" placeholder="Minutos" aria-label="Minutos de execução">
+        </div>
+      </div>
+    </div>
+  </section>
+  <button class="action" id="showLargeResult" type="button">CALCULAR VALOR</button>
+  <section class="panel result" id="largeResult" aria-live="polite">
+    <div class="caption">Valor sugerido</div>
+    <div class="price" id="largePrice"></div>
+    <div class="details" id="largeDetails"></div>
+  </section>
+  <p class="note">O valor considera o tempo de execução + elaboração da arte. Cada sessão corresponde a 6 horas de execução.</p>
+</section>
 </main>
 <script>
 (function(){
@@ -157,6 +225,43 @@ difficulty.addEventListener('change', updateTimeEstimate);
 updateTimeEstimate();
 document.getElementById('showResult').addEventListener('click', showResult);
 document.getElementById('showResult').addEventListener('touchend', function(e){ e.preventDefault(); showResult(); }, {passive:false});
+const tabSmall=document.getElementById('tabSmall');
+const tabLarge=document.getElementById('tabLarge');
+const smallPane=document.getElementById('smallPane');
+const largePane=document.getElementById('largePane');
+function activateTab(which){
+  const small=which==='small';
+  tabSmall.classList.toggle('active',small);
+  tabLarge.classList.toggle('active',!small);
+  tabSmall.setAttribute('aria-selected',String(small));
+  tabLarge.setAttribute('aria-selected',String(!small));
+  smallPane.classList.toggle('active',small);
+  largePane.classList.toggle('active',!small);
+}
+tabSmall.addEventListener('click',()=>activateTab('small'));
+tabLarge.addEventListener('click',()=>activateTab('large'));
+const largeDifficulty=document.getElementById('largeDifficulty');
+const hourlyRate=document.getElementById('hourlyRate');
+function updateHourlyRate(){hourlyRate.value=Number(largeDifficulty.value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+updateHourlyRate();
+largeDifficulty.addEventListener('change',updateHourlyRate);
+function calculateLarge(){
+  const rate=Number(largeDifficulty.value);
+  const artTotal=Number(document.getElementById('artTime').value);
+  const execHours=Number(document.getElementById('execHours').value);
+  const execMinutes=Number(document.getElementById('execMinutes').value);
+  const cm=Number(document.getElementById('largeSize').value);
+  if(!Number.isFinite(execHours)||execHours<0||!Number.isFinite(execMinutes)||execMinutes<0||execMinutes>59||(execHours===0&&execMinutes===0)){alert('Informe um tempo de execução válido.');return;}
+  const executionTotal=execHours*60+execMinutes;
+  const totalBillable=artTotal+executionTotal;
+  const amount=Math.max(100,Math.ceil((totalBillable/60*rate)/10)*10);
+  const sessions=Math.max(1,Math.ceil(executionTotal/360));
+  document.getElementById('largePrice').textContent=amount.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  document.getElementById('largeDetails').textContent=cm+' cm • '+document.getElementById('largeCategory').value+' • '+formatDuration(executionTotal)+' de execução • '+formatDuration(artTotal)+' de arte • '+sessions+(sessions===1?' sessão':' sessões')+' • '+rate.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})+'/hora';
+  document.getElementById('largeResult').classList.add('show');
+}
+document.getElementById('showLargeResult').addEventListener('click',calculateLarge);
+
 })();
 </script>
 </body>
